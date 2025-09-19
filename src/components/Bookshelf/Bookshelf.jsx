@@ -5,6 +5,7 @@ const Bookshelf = () => {
     { title: "Fourth Wing", author: "Rebecca Yarros" },
     { title: "The Lion, the Witch and the Wardrobe", author: "C.S. Lewis" },
   ]);
+
   const [newBook, setNewBook] = useState({ title: "", author: "" });
 
   const handleInputChange = (event) => {
@@ -13,7 +14,7 @@ const Bookshelf = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setBooks({...books, newBook});
+    setBooks([...books, newBook]);
     setNewBook({ title: "", author: "" });
   };
 
@@ -41,7 +42,13 @@ const Bookshelf = () => {
           </button>
         </form>
       </div>
-      <div className="bookCardsDiv">{/* Book cards will display here */}</div>
+      <div className="bookCardsDiv">
+         {books.map((book, i) => (
+            <p key={i} className="bookCard">
+               {book.title} by {book.author}
+            </p>
+         ))}
+      </div>
     </div>
   );
 };
